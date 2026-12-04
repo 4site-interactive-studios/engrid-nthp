@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Friday, December 4, 2026 @ 00:30:07 ET
+ *  Date: Friday, December 4, 2026 @ 00:43:59 ET
  *  By: fernando
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -8384,6 +8384,11 @@ body[data-engrid-debug]:before{
 }
 [data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.check .en__field__input:checked+.en__field__label strong{
   color:#fff;
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.check .en__field__label strong{
+  align-items:center;
+  display:flex;
+  min-height:40px;
 }
 [data-engrid-theme=nthp] .en__submit .live-variable-frequency{
   text-transform:capitalize;
