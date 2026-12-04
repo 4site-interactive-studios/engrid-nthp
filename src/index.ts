@@ -76,6 +76,7 @@ const options: Options = {
   onResize: () => console.log("Starter Theme Window Resized"),
 };
 // Temporary ENgrid showif-ach-available copy; remove after upgrading past v0.28.14 to a release that includes it.
+// Not in onLoad because onLoad runs too late. By then ENgrid has already decided which payment option to select, using the button's visibility at that moment.
 if (document.readyState !== "loading") {
   setAchAvailability();
 } else {
