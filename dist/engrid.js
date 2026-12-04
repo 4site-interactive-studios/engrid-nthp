@@ -17,8 +17,8 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, November 4, 2026 @ 13:12:41 ET
- *  By: nick
+ *  Date: Thursday, December 3, 2026 @ 23:59:43 ET
+ *  By: fernando
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
  *
@@ -29441,9 +29441,17 @@ class DonationLightboxForm {
     }
   }
 }
+;// CONCATENATED MODULE: ./src/scripts/ach-available.ts
+// Temporary copy of ENgrid's showif-ach-available.
+// Remove when NTHP upgrades past v0.28.14 to an ENgrid release that includes it.
+function setAchAvailability() {
+  const hasAchFields = document.querySelector('[name="supporter.bankAccountType"]') !== null && document.querySelector('[name="supporter.bankRoutingNumber"]') !== null && document.querySelector('[name="supporter.bankAccountNumber"]') !== null;
+  document.body.setAttribute("data-engrid-payment-type-option-ach", hasAchFields ? "true" : "false");
+}
 ;// CONCATENATED MODULE: ./src/index.ts
  // Uses ENGrid via NPM
 // import { Options, App, DonationFrequency } from "../../engrid/packages/scripts"; // Uses ENGrid via Visual Studio Workspace
+
 
 
 
@@ -29508,6 +29516,12 @@ const options = {
   },
   onResize: () => console.log("Starter Theme Window Resized")
 };
+// Temporary ENgrid showif-ach-available copy; remove after upgrading past v0.28.14 to a release that includes it.
+if (document.readyState !== "loading") {
+  setAchAvailability();
+} else {
+  document.addEventListener("DOMContentLoaded", setAchAvailability);
+}
 new App(options);
 })();
 

@@ -10,6 +10,7 @@ import "./sass/main.scss";
 import { customScript } from "./scripts/main";
 import { MembershipBenefitsModal } from "./scripts/membership-benefits-modal";
 import DonationLightboxForm from "./scripts/donation-lightbox-form";
+import { setAchAvailability } from "./scripts/ach-available";
 
 const options: Options = {
   applePay: false,
@@ -74,4 +75,10 @@ const options: Options = {
   },
   onResize: () => console.log("Starter Theme Window Resized"),
 };
+// Temporary ENgrid showif-ach-available copy; remove after upgrading past v0.28.14 to a release that includes it.
+if (document.readyState !== "loading") {
+  setAchAvailability();
+} else {
+  document.addEventListener("DOMContentLoaded", setAchAvailability);
+}
 new App(options);

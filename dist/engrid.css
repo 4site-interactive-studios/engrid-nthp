@@ -19,8 +19,8 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, November 4, 2026 @ 13:12:41 ET
- *  By: nick
+ *  Date: Thursday, December 3, 2026 @ 23:59:43 ET
+ *  By: fernando
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
  *
@@ -9293,4 +9293,8 @@ body[data-engrid-debug]:before{
 body{
   opacity:1;
   transition:opacity .2s;
+}
+
+[data-engrid-theme]:not(#en__pagebuilder):not([data-engrid-debug]):not([data-engrid-payment-type-option-ach=true]) .showif-ach-available{
+  display:none;
 }
