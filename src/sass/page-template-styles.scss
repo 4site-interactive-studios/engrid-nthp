@@ -477,6 +477,13 @@
     color: white;
   }
 
+  /* Match the Bank Account content height to the logo buttons. */
+  .en__field--giveBySelect .en__field__item.check .en__field__label strong {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
   .en__submit {
     .live-variable-frequency {
       text-transform: capitalize;
