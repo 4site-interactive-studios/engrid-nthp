@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Friday, December 4, 2026 @ 00:19:49 ET
+ *  Date: Friday, December 4, 2026 @ 00:30:07 ET
  *  By: fernando
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
@@ -8363,6 +8363,27 @@ body[data-engrid-debug]:before{
 }
 [data-engrid-theme=nthp] .give-by-select input:checked+label>img.daf-logo,[data-engrid-theme=nthp] .give-by-select input:hover+label>img.daf-logo{
   filter:brightness(3) invert(0);
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.venmo .en__field__label{
+  align-items:center;
+  gap:16px;
+  justify-content:center;
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.venmo .en__field__label img{
+  margin:0;
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.venmo .en__field__label img[src*=venmo]{
+  height:22px;
+  width:auto;
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.venmo .en__field__input:checked+.en__field__label img{
+  filter:brightness(0) invert(1);
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.check .en__field__label strong{
+  color:var(--give-by-select__button_background-color_checked);
+}
+[data-engrid-theme=nthp] .en__field--giveBySelect .en__field__item.check .en__field__input:checked+.en__field__label strong{
+  color:#fff;
 }
 [data-engrid-theme=nthp] .en__submit .live-variable-frequency{
   text-transform:capitalize;
