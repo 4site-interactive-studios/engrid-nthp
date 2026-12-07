@@ -775,11 +775,25 @@
     --recurring-frequency__button_padding: 1rem;
     --recurring-frequency__button_font-size: 1.3rem;
 
+    // "Other" Amount goes beside an odd last amount or spans a row of its own.
     .en__field--withOther.en__field--radio.en__field--donationAmt
-      .en__field__item--other
+      .en__field__item--other {
+      flex-basis: calc(100% / var(--donation-amount__button_count));
+      flex-grow: 1;
+
+      &:before {
+        left: 18px;
+      }
+
+      &:after {
+        right: 18px;
+        font-size: 14px;
+      }
+
       input {
-      font-size: 1.5rem;
-      padding: 14px 52px 14px 40px;
+        font-size: 1.5rem;
+        padding: 14px 52px 14px 30px;
+      }
     }
 
     .en__component--premiumgiftblock {
