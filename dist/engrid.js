@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Monday, December 7, 2026 @ 12:05:47 ET
+ *  Date: Monday, December 7, 2026 @ 12:18:16 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.5
@@ -27955,15 +27955,24 @@ class TierBenefitsModal extends Modal {
     this.trigger = null;
   }
 }
+
+// Page authors can override these on the widget element with data-title and
+// data-button-text; "{amount}" is replaced with the formatted gift amount.
 _defineProperty(TierBenefitsModal, "titleId", "membership-tier-benefits-modal-title");
+const DEFAULT_TITLE = "Membership Benefits With My {amount} Gift";
+const DEFAULT_BUTTON_TEXT = "Give {amount} to Unlock These Benefits";
 class MembershipBenefitsWidget {
   constructor(selector = ".membership-benefits-widget") {
     _defineProperty(this, "container", void 0);
+    _defineProperty(this, "title", void 0);
+    _defineProperty(this, "buttonText", void 0);
     _defineProperty(this, "tierMap", void 0);
     _defineProperty(this, "benefitsModal", void 0);
     _defineProperty(this, "_amount", DonationAmount.getInstance());
     _defineProperty(this, "_frequency", DonationFrequency.getInstance());
     this.container = document.querySelector(selector);
+    this.title = this.container?.dataset.title || DEFAULT_TITLE;
+    this.buttonText = this.container?.dataset.buttonText || DEFAULT_BUTTON_TEXT;
     this.tierMap = this.buildTierMap();
     this.benefitsModal = this.container ? new TierBenefitsModal() : null;
     this.handleWidgetClick = this.handleWidgetClick.bind(this);
@@ -28111,10 +28120,11 @@ class MembershipBenefitsWidget {
       ` : "";
     const upsellItems = activeTier.upsellBenefits.map(benefit => `<li class="membership-benefits-widget__item membership-benefits-widget__item--next"><span>${benefit}</span></li>`).join("");
     const frequencyLabel = freq.toLowerCase() === "monthly" ? "/mo" : "";
+    const withAmount = (text, amount) => text.replace("{amount}", `$${amount.toLocaleString("en-US")}<span class="mb__frequency-label">${frequencyLabel}</span>`);
     const activeItemsSection = activeTier.primaryBenefits.length ? `
       <div class="membership-benefits-widget__level">
         <span class="membership-benefits-widget__emoji"></span>
-        Membership Benefits With My $${this._amount.amount.toLocaleString("en-US")}<span class="mb__frequency-label">${frequencyLabel}</span> Gift
+        ${withAmount(this.title, this._amount.amount)}
       </div>
       <ul class="membership-benefits-widget__list membership-benefits-widget__list--active">${activeItems}${moreBenefitsItem}</ul>
     ` : "";
@@ -28125,7 +28135,7 @@ class MembershipBenefitsWidget {
       </div>
       <ul class="membership-benefits-widget__list membership-benefits-widget__list--next">${upsellItems}</ul>
       <button type="button" class="membership-benefits-widget__button" data-engrid-next-tier-amount="${upsellAmount}">
-        Give $${upsellAmount.toLocaleString("en-US")}<span class="mb__frequency-label">${frequencyLabel}</span> to Unlock These Benefits
+        ${withAmount(this.buttonText, upsellAmount)}
       </button>
     ` : "";
     return `${activeItemsSection}${upsellSection}`;

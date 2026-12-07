@@ -82,8 +82,15 @@ class TierBenefitsModal extends Modal {
   }
 }
 
+// Page authors can override these on the widget element with data-title and
+// data-button-text; "{amount}" is replaced with the formatted gift amount.
+const DEFAULT_TITLE = "Membership Benefits With My {amount} Gift";
+const DEFAULT_BUTTON_TEXT = "Give {amount} to Unlock These Benefits";
+
 export class MembershipBenefitsWidget {
   private readonly container: HTMLElement | null;
+  private readonly title: string;
+  private readonly buttonText: string;
   private readonly tierMap: Map<string, TierConfig[]>;
   private readonly benefitsModal: TierBenefitsModal | null;
   private readonly _amount = DonationAmount.getInstance();
@@ -91,6 +98,8 @@ export class MembershipBenefitsWidget {
 
   constructor(selector = ".membership-benefits-widget") {
     this.container = document.querySelector(selector) as HTMLElement | null;
+    this.title = this.container?.dataset.title || DEFAULT_TITLE;
+    this.buttonText = this.container?.dataset.buttonText || DEFAULT_BUTTON_TEXT;
     this.tierMap = this.buildTierMap();
     this.benefitsModal = this.container ? new TierBenefitsModal() : null;
     this.handleWidgetClick = this.handleWidgetClick.bind(this);
@@ -310,14 +319,19 @@ export class MembershipBenefitsWidget {
       .join("");
 
     const frequencyLabel = freq.toLowerCase() === "monthly" ? "/mo" : "";
+    const withAmount = (text: string, amount: number) =>
+      text.replace(
+        "{amount}",
+        `$${amount.toLocaleString(
+          "en-US"
+        )}<span class="mb__frequency-label">${frequencyLabel}</span>`
+      );
 
     const activeItemsSection = activeTier.primaryBenefits.length
       ? `
       <div class="membership-benefits-widget__level">
         <span class="membership-benefits-widget__emoji"></span>
-        Membership Benefits With My $${this._amount.amount.toLocaleString(
-          "en-US"
-        )}<span class="mb__frequency-label">${frequencyLabel}</span> Gift
+        ${withAmount(this.title, this._amount.amount)}
       </div>
       <ul class="membership-benefits-widget__list membership-benefits-widget__list--active">${activeItems}${moreBenefitsItem}</ul>
     `
@@ -334,9 +348,7 @@ export class MembershipBenefitsWidget {
       </div>
       <ul class="membership-benefits-widget__list membership-benefits-widget__list--next">${upsellItems}</ul>
       <button type="button" class="membership-benefits-widget__button" data-engrid-next-tier-amount="${upsellAmount}">
-        Give $${upsellAmount.toLocaleString(
-          "en-US"
-        )}<span class="mb__frequency-label">${frequencyLabel}</span> to Unlock These Benefits
+        ${withAmount(this.buttonText, upsellAmount)}
       </button>
     `
         : "";
