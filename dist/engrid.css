@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, November 25, 2026 @ 09:56:30 ET
+ *  Date: Monday, December 7, 2026 @ 06:43:58 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.5
@@ -9790,6 +9790,9 @@ body[data-engrid-debug]:before{
   background:#2084b8;
   border:2px solid #2084b8;
   color:#fff;
+}
+[data-engrid-theme]:not([data-engrid-debug]):not(#en__pagebuilder):not([data-engrid-transaction-recurring-frequency=monthly]) .showif-monthly,[data-engrid-theme]:not([data-engrid-debug]):not(#en__pagebuilder):not([data-engrid-transaction-recurring-frequency=onetime]) .showif-onetime{
+  display:none !important;
 }
 body{
   opacity:1;

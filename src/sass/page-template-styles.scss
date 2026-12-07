@@ -346,4 +346,11 @@
       }
     }
   }
+
+  &:not([data-engrid-debug]):not(#en__pagebuilder):not([data-engrid-transaction-recurring-frequency="onetime"])
+    .showif-onetime,
+  &:not([data-engrid-debug]):not(#en__pagebuilder):not([data-engrid-transaction-recurring-frequency="monthly"])
+    .showif-monthly {
+    display: none !important;
+  }
 }
