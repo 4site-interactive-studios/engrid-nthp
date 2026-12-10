@@ -1,5 +1,3 @@
-import { ENGrid } from "@4site/engrid-scripts";
-
 const tippy = require("tippy.js").default;
 
 export const customScript = function (App, DonationFrequency) {
@@ -371,15 +369,6 @@ export const customScript = function (App, DonationFrequency) {
   faq();
   siteHeader();
   // FAQ Block End
-
-  function nthp2Scripts() {
-    const autoRenew = document.querySelector(".en__field--auto-renew");
-    ENGrid.setBodyData("auto-renew-present", !!autoRenew);
-  }
-
-  if (document.body.dataset.engridTheme === "nthp2") {
-    nthp2Scripts();
-  }
 
   App.setBodyData("client-js-loading", "finished");
 };

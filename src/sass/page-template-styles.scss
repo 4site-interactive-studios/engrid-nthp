@@ -35,7 +35,7 @@
 
   // Auto-renew
   // hide annual donation option when auto-renew on page
-  &:not([data-engrid-auto-renew-present="false"]) {
+  &:has(.en__field--auto-renew) {
     .en__field--recurrfreq .en__field__item:has(input[value="ANNUAL"]) {
       display: none;
     }

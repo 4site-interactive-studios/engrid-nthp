@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Thursday, December 10, 2026 @ 08:04:01 ET
+ *  Date: Thursday, December 10, 2026 @ 08:17:10 ET
  *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.5
@@ -27849,7 +27849,6 @@ const AppVersion = "0.28.5";
 
 
 ;// CONCATENATED MODULE: ./src/scripts/main.js
-
 const main_tippy = (__webpack_require__(9244)/* ["default"] */ .Ay);
 const customScript = function (App, DonationFrequency) {
   console.log("ENGrid client scripts are executing");
@@ -28146,13 +28145,6 @@ const customScript = function (App, DonationFrequency) {
   siteHeader();
   // FAQ Block End
 
-  function nthp2Scripts() {
-    const autoRenew = document.querySelector(".en__field--auto-renew");
-    engrid_ENGrid.setBodyData("auto-renew-present", !!autoRenew);
-  }
-  if (document.body.dataset.engridTheme === "nthp2") {
-    nthp2Scripts();
-  }
   App.setBodyData("client-js-loading", "finished");
 };
 ;// CONCATENATED MODULE: ./src/scripts/membership-benefits-modal.ts
