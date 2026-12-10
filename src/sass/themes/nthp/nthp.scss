@@ -775,4 +775,8 @@
     }
   }
   @import "./../../migrated";
+
+  &[data-engrid-subtheme="multistep"] {
+    @import "multistep";
+  }
 }
