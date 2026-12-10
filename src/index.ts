@@ -1,9 +1,16 @@
-import { Options, App, DonationFrequency } from "@4site/engrid-scripts"; // Uses ENGrid via NPM
+import {
+  Options,
+  App,
+  DonationFrequency,
+  DonationAmount,
+} from "@4site/engrid-scripts"; // Uses ENGrid via NPM
 // import { Options, App, DonationFrequency } from "../../engrid/packages/scripts"; // Uses ENGrid via Visual Studio Workspace
 
 import "./sass/main.scss";
 import { customScript } from "./scripts/main";
 import { MembershipBenefitsModal } from "./scripts/membership-benefits-modal";
+import DonationLightboxForm from "./scripts/donation-lightbox-form";
+import { setAchAvailability } from "./scripts/ach-available";
 import { MembershipBenefitsWidget } from "./scripts/membership-benefits-widget";
 import { premiumGiftCheckbox } from "./scripts/premium-gift-checkbox";
 
@@ -23,11 +30,8 @@ const options: Options = {
   },
   ProgressBar: true,
   Placeholders: {
-    ".en__field--donationAmt.en__field--withOther .en__field__input--other": `${
-      document.body.dataset.engridTheme === "nthp2"
-        ? "Other"
-        : "Enter an amount"
-    }`,
+    ".en__field--donationAmt.en__field--withOther .en__field__input--other":
+      "Other",
   },
   Debug: App.getUrlParameter("debug") == "true" ? true : false,
   MinAmount: 5,
@@ -67,7 +71,19 @@ const options: Options = {
     new MembershipBenefitsWidget();
     premiumGiftCheckbox();
     customScript(App, DonationFrequency);
+
+    (<any>window).DonationLightboxForm = DonationLightboxForm;
+    if (App.getBodyData("subtheme") === "multistep") {
+      new DonationLightboxForm(DonationAmount, DonationFrequency, App);
+    }
   },
   onResize: () => console.log("Starter Theme Window Resized"),
 };
+// Temporary ENgrid showif-ach-available copy; remove after upgrading past v0.28.14 to a release that includes it.
+// Not in onLoad because onLoad runs too late. By then ENgrid has already decided which payment option to select, using the button's visibility at that moment.
+if (document.readyState !== "loading") {
+  setAchAvailability();
+} else {
+  document.addEventListener("DOMContentLoaded", setAchAvailability);
+}
 new App(options);

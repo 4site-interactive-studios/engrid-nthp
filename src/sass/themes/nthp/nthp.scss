@@ -330,7 +330,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    margin-left: -10px;
+    margin-left: -5px;
     margin-top: -15px;
     margin-bottom: 15px;
 
@@ -445,6 +445,43 @@
     input:hover + label > img.daf-logo {
       filter: brightness(3) invert(0);
     }
+  }
+
+  /* PayPal + Venmo option: pull the two logos closer together */
+  .en__field--giveBySelect .en__field__item.venmo .en__field__label {
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .en__field--giveBySelect .en__field__item.venmo .en__field__label img {
+    margin: 0;
+  }
+
+  /* Scale Venmo down so it visually matches the PayPal wordmark */
+  .en__field--giveBySelect .en__field__item.venmo .en__field__label img[src*="venmo"] {
+    height: 22px;
+    width: auto;
+  }
+
+  /* When PayPal/Venmo is selected, make the logos white */
+  .en__field--giveBySelect .en__field__item.venmo .en__field__input:checked + .en__field__label img {
+    filter: brightness(0) invert(1);
+  }
+
+  .en__field--giveBySelect .en__field__item.check .en__field__label strong {
+    color : var(--give-by-select__button_background-color_checked);
+  }
+
+  .en__field--giveBySelect .en__field__item.check .en__field__input:checked + .en__field__label strong {
+    color: white;
+  }
+
+  /* Match the Bank Account content height to the logo buttons. */
+  .en__field--giveBySelect .en__field__item.check .en__field__label strong {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
   }
 
   .en__submit {
