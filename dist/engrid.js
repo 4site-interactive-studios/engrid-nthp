@@ -17,8 +17,8 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Friday, December 4, 2026 @ 00:43:59 ET
- *  By: fernando
+ *  Date: Thursday, December 10, 2026 @ 09:24:17 ET
+ *  By: michael
  *  ENGrid styles: v0.28.3
  *  ENGrid scripts: v0.28.7
  *
@@ -29448,9 +29448,505 @@ function setAchAvailability() {
   const hasAchFields = document.querySelector('[name="supporter.bankAccountType"]') !== null && document.querySelector('[name="supporter.bankRoutingNumber"]') !== null && document.querySelector('[name="supporter.bankAccountNumber"]') !== null;
   document.body.setAttribute("data-engrid-payment-type-option-ach", hasAchFields ? "true" : "false");
 }
+;// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/typeof.js
+function _typeof(o) {
+  "@babel/helpers - typeof";
+
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+    return typeof o;
+  } : function (o) {
+    return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+  }, _typeof(o);
+}
+
+;// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/toPrimitive.js
+
+function toPrimitive(t, r) {
+  if ("object" != _typeof(t) || !t) return t;
+  var e = t[Symbol.toPrimitive];
+  if (void 0 !== e) {
+    var i = e.call(t, r || "default");
+    if ("object" != _typeof(i)) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === r ? String : Number)(t);
+}
+
+;// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/toPropertyKey.js
+
+
+function toPropertyKey(t) {
+  var i = toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+
+;// CONCATENATED MODULE: ./node_modules/@babel/runtime/helpers/esm/defineProperty.js
+
+function _defineProperty(e, r, t) {
+  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: !0,
+    configurable: !0,
+    writable: !0
+  }) : e[r] = t, e;
+}
+
+;// CONCATENATED MODULE: ./src/scripts/membership-benefits-tiers.ts
+const TIERS = [
+// One-time memberships
+// Below the first membership tier, show only the upsell.
+{
+  amounts: {
+    onetime: 5
+  },
+  primaryBenefits: [],
+  extraBenefits: [],
+  upsellBenefits: ["Discounted Admission to National Trust Sites & Distinctive Destinations", "Discounted Admission to 500+ International Historic Sites", "Exclusive Access to National Trust Tours"],
+  upsellAmount: 30
+}, {
+  amounts: {
+    onetime: 30
+  },
+  primaryBenefits: ["Discounted Admission to National Trust Sites & Distinctive Destinations", "Discounted Admission to 500+ International Historic Sites", "Exclusive Access to National Trust Tours"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Weekly e-Newsletter", "FREE Luggage Tag"],
+  upsellBenefits: ["Discounted Admission to Historic Sites for 2 Adults and Children Under 18 in the Household."],
+  upsellAmount: 50
+}, {
+  amounts: {
+    onetime: 50
+  },
+  primaryBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations", "30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Discounted Admission to 500+ International Historic Sites"],
+  extraBenefits: ["Weekly e-Newsletter", "FREE Luggage Tag"],
+  upsellBenefits: ["2 Free Guest Passes to National Trust Sites"],
+  upsellAmount: 100
+}, {
+  amounts: {
+    onetime: 100
+  },
+  primaryBenefits: ["2 Free Guest Passes to National Trust Sites", "Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations", "30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Discounted Admission to 500+ International Historic Sites"],
+  extraBenefits: ["Weekly e-Newsletter", "FREE Luggage Tag"],
+  upsellBenefits: ["2 Gift Memberships"],
+  upsellAmount: 250
+}, {
+  amounts: {
+    onetime: 250
+  },
+  primaryBenefits: ["2 Gift Memberships", "2 Free Guest Passes to National Trust Sites", "Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  extraBenefits: ["Weekly e-Newsletter", "FREE Luggage Tag"],
+  upsellBenefits: ["3 Gift Memberships", "Invitations to Special Webinars with National Trust Leadership"],
+  upsellAmount: 500
+}, {
+  amounts: {
+    onetime: 500
+  },
+  primaryBenefits: ["3 Gift Memberships", "Invitations to Special Webinars with National Trust Leadership", "2 Free Guest Passes to National Trust Sites", "Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations"],
+  extraBenefits: ["30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Weekly e-Newsletter", "FREE Luggage Tag"],
+  upsellBenefits: ["4 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership", "Exclusive National Trust Canvas Tote Bag", "FREE Luggage Tag"],
+  upsellAmount: 1000
+}, {
+  amounts: {
+    onetime: 1000
+  },
+  primaryBenefits: ["4 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership", "Exclusive National Trust Canvas Tote Bag"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Weekly e-Newsletter", "FREE Luggage Tag", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  upsellBenefits: ["6 Gift Memberships", "Complimentary Copy of Why Old Places Matter by Thompson M. Mayes"],
+  upsellAmount: 5000
+}, {
+  amounts: {
+    onetime: 5000
+  },
+  primaryBenefits: ["6 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership", "Exclusive National Trust Canvas Tote Bag"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Weekly e-Newsletter", "FREE Luggage Tag", "Complimentary Copy of Why Old Places Matter by Thompson M. Mayes", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  upsellBenefits: ["Exclusive Access to the National Trust Council Travel Program", "Opportunities to Attend Special Events such as Behind-the-Scenes Tours and Other Invitation-Only Gatherings", "Access to Webinars, Presentations, and Virtual Gatherings with Executives, Experts, and Senior Leaders from the National Trust", "Insider Updates from National Trust Leadership on the Latest Programs and Strategic Priorities"],
+  upsellAmount: 10000
+}, {
+  amounts: {
+    onetime: 10000
+  },
+  primaryBenefits: ["Exclusive Access to the National Trust Council Travel Program", "6 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Weekly e-Newsletter", "FREE Luggage Tag", "Complimentary Copy of Why Old Places Matter by Thompson M. Mayes", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  upsellBenefits: [],
+  upsellAmount: null
+},
+// Monthly memberships
+{
+  amounts: {
+    monthly: 5.0
+  },
+  primaryBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations", "30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Discounted Admission to 500+ International Historic Sites"],
+  extraBenefits: ["Weekly e-Newsletter", "Invitations to Special Webinars with National Trust Leadership", "FREE Luggage Tag"],
+  upsellBenefits: ["2 Free Guest Passes to National Trust Sites", "Invitations to Special Webinars with National Trust Leadership"],
+  upsellAmount: 18
+}, {
+  amounts: {
+    monthly: 8.33
+  },
+  primaryBenefits: ["2 Free Guest Passes to National Trust Sites", "Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations", "30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Discounted Admission to 500+ International Historic Sites"],
+  extraBenefits: ["Weekly e-Newsletter", "Invitations to Special Webinars with National Trust Leadership", "FREE Luggage Tag"],
+  upsellBenefits: ["2 Gift Memberships"],
+  upsellAmount: 25
+}, {
+  amounts: {
+    monthly: 20.83
+  },
+  primaryBenefits: ["2 Gift Memberships", "2 Free Guest Passes to National Trust Sites", "Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  extraBenefits: ["Weekly e-Newsletter", "Invitations to Special Webinars with National Trust Leadership", "FREE Luggage Tag"],
+  upsellBenefits: ["3 Gift Memberships"],
+  upsellAmount: 41.66
+}, {
+  amounts: {
+    monthly: 41.66
+  },
+  primaryBenefits: ["3 Gift Memberships", "Invitations to Special Webinars with National Trust Leadership", "2 Free Guest Passes to National Trust Sites", "Annual Subscription to <em>Preservation</em> Magazine", "Discounted Admission to National Trust Sites & Distinctive Destinations"],
+  extraBenefits: ["30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Weekly e-Newsletter", "FREE Luggage Tag"],
+  upsellBenefits: ["4 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership", "Exclusive National Trust Canvas Tote Bag", "FREE Luggage Tag"],
+  upsellAmount: 83.33
+}, {
+  amounts: {
+    monthly: 83.33
+  },
+  primaryBenefits: ["4 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership", "Exclusive National Trust Canvas Tote Bag"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Weekly e-Newsletter", "FREE Luggage Tag", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  upsellBenefits: ["6 Gift Memberships", "Complimentary Copy of Why Old Places Matter by Thompson M. Mayes"],
+  upsellAmount: 416.66
+}, {
+  amounts: {
+    monthly: 416.66
+  },
+  primaryBenefits: ["6 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership", "Exclusive National Trust Canvas Tote Bag"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Weekly e-Newsletter", "FREE Luggage Tag", "Complimentary Copy of Why Old Places Matter by Thompson M. Mayes", "30% off Best Available Rate at Historic Hotels of America (Online Booking)"],
+  upsellBenefits: ["Exclusive Access to the National Trust Council Travel Program", "Opportunities to Attend Special Events Such as Behind-the-Scenes Tours and Other Invitation-Only Gatherings", "Access to Webinars, Presentations, and Virtual Gatherings with Executives, Experts, and Senior Leaders from the National Trust", "Insider Updates from National Trust Leadership on the Latest Programs and Strategic Priorities"],
+  upsellAmount: 833.33
+}, {
+  amounts: {
+    monthly: 833.33
+  },
+  primaryBenefits: ["Exclusive Access to the National Trust Council Travel Program", "6 Gift Memberships", "4 Free Guest Passes to National Trust Sites", "Recognition in the Annual Report", "Personal Invitations to Special Webinars with National Trust Leadership"],
+  extraBenefits: ["Annual Subscription to <em>Preservation</em> Magazine", "Weekly e-Newsletter", "FREE Luggage Tag", "Complimentary Copy of Why Old Places Matter by Thompson M. Mayes", "30% off Best Available Rate at Historic Hotels of America (Online Booking)", "Opportunities to Attend Special Events Such as Behind-the-Scenes Tours and Other Invitation-Only Gatherings", "Insider Updates from National Trust Leadership on the Latest Programs and Strategic Priorities"],
+  upsellBenefits: [],
+  upsellAmount: null
+}];
+;// CONCATENATED MODULE: ./src/scripts/membership-benefits-widget.ts
+
+
+
+class TierBenefitsModal extends Modal {
+  constructor() {
+    super({
+      onClickOutside: "close",
+      addCloseButton: false,
+      closeButtonLabel: "",
+      customClass: "membership-tier-benefits-modal"
+    });
+    _defineProperty(this, "trigger", null);
+    this.handleKeydown = this.handleKeydown.bind(this);
+    this.modal?.setAttribute("aria-labelledby", TierBenefitsModal.titleId);
+    this.modal?.addEventListener("keydown", this.handleKeydown);
+  }
+  handleKeydown(event) {
+    const closeButton = event.target instanceof Element ? event.target.closest(".engrid-modal__close-x") : null;
+    const isCloseButtonKey = closeButton !== null && (event.key === "Enter" || event.key === " ");
+    if (event.key === "Escape" || isCloseButtonKey) {
+      event.preventDefault();
+      this.close();
+    }
+  }
+  getModalContent() {
+    return `
+      <div class="membership-tier-benefits-modal__content">
+        <h2 id="${TierBenefitsModal.titleId}"></h2>
+        <ul class="membership-tier-benefits-modal__list"></ul>
+      </div>
+    `;
+  }
+  openForTier(title, benefits) {
+    const heading = this.modal?.querySelector(`#${TierBenefitsModal.titleId}`);
+    const list = this.modal?.querySelector(".membership-tier-benefits-modal__list");
+    if (!heading || !list) return;
+    heading.textContent = title;
+    list.innerHTML = "";
+    for (const benefit of benefits) {
+      const item = document.createElement("li");
+      item.innerHTML = benefit;
+      list.appendChild(item);
+    }
+    this.trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.open();
+  }
+  close() {
+    super.close();
+    this.trigger?.focus();
+    this.trigger = null;
+  }
+}
+
+// Page authors can override these on the widget element with data-title and
+// data-button-text; "{amount}" is replaced with the formatted gift amount.
+_defineProperty(TierBenefitsModal, "titleId", "membership-tier-benefits-modal-title");
+const DEFAULT_TITLE = "Membership Benefits With My {amount} Gift";
+const DEFAULT_BUTTON_TEXT = "Give {amount} to Unlock These Benefits";
+class MembershipBenefitsWidget {
+  constructor(selector = ".membership-benefits-widget") {
+    _defineProperty(this, "container", void 0);
+    _defineProperty(this, "title", void 0);
+    _defineProperty(this, "buttonText", void 0);
+    _defineProperty(this, "tierMap", void 0);
+    _defineProperty(this, "benefitsModal", void 0);
+    _defineProperty(this, "_amount", DonationAmount.getInstance());
+    _defineProperty(this, "_frequency", DonationFrequency.getInstance());
+    this.container = document.querySelector(selector);
+    this.title = this.container?.dataset.title || DEFAULT_TITLE;
+    this.buttonText = this.container?.dataset.buttonText || DEFAULT_BUTTON_TEXT;
+    this.tierMap = this.buildTierMap();
+    this.benefitsModal = this.container ? new TierBenefitsModal() : null;
+    this.handleWidgetClick = this.handleWidgetClick.bind(this);
+    if (!this.container) return;
+    this.update();
+    this.addListeners();
+  }
+  buildTierMap() {
+    const map = new Map();
+    const frequencies = new Set();
+
+    // Collect all frequency keys
+    for (const tier of TIERS) {
+      for (const freq of Object.keys(tier.amounts)) {
+        frequencies.add(freq);
+      }
+    }
+
+    // Build a sorted TierConfig[] for each frequency
+    for (const freq of frequencies) {
+      const configs = TIERS.filter(tier => freq in tier.amounts).map(tier => ({
+        amount: tier.amounts[freq],
+        primaryBenefits: tier.primaryBenefits,
+        extraBenefits: tier.extraBenefits,
+        upsellBenefits: tier.upsellBenefits,
+        upsellAmount: tier.upsellAmount
+      })).sort((a, b) => a.amount - b.amount);
+      map.set(freq, configs);
+    }
+    return map;
+  }
+  getTiersForFrequency(freq) {
+    return this.tierMap.get(freq.toLowerCase());
+  }
+  addListeners() {
+    this._amount.onAmountChange.subscribe(() => this.update());
+    this._frequency.onFrequencyChange.subscribe(() => this.update());
+
+    // Delegate clicks because the widget content is replaced on every update.
+    this.container?.addEventListener("click", this.handleWidgetClick);
+  }
+  handleWidgetClick(event) {
+    if (!(event.target instanceof Element)) return;
+    const nextTierButton = event.target.closest("[data-engrid-next-tier-amount]");
+    const nextTierAmount = nextTierButton?.getAttribute("data-engrid-next-tier-amount");
+    if (nextTierAmount) {
+      this._amount.setAmount(Number(nextTierAmount));
+      return;
+    }
+    const moreBenefitsButton = event.target.closest("[data-engrid-benefits-tier-amount]");
+    if (!moreBenefitsButton) return;
+    const benefitsTierAmount = Number(moreBenefitsButton.getAttribute("data-engrid-benefits-tier-amount"));
+    if (Number.isFinite(benefitsTierAmount)) {
+      this.openBenefitsModal(benefitsTierAmount);
+    }
+  }
+  update() {
+    const freq = this._frequency.frequency;
+    const tiers = this.getTiersForFrequency(freq);
+    const amount = this._amount.amount;
+    if (!tiers || !Number.isFinite(amount) || amount < tiers[0].amount) {
+      this.hide();
+      return;
+    }
+    this.render(this.getActiveTierAmount(amount, tiers));
+  }
+  getActiveTierAmount(amountValue, tiers) {
+    if (!Number.isFinite(amountValue) || amountValue <= 0) {
+      return tiers[0].amount;
+    }
+    let resolvedTier = tiers[0].amount;
+    for (const tier of tiers) {
+      if (amountValue >= tier.amount) {
+        resolvedTier = tier.amount;
+      }
+    }
+    return resolvedTier;
+  }
+  getAllBenefits(tier) {
+    return [...tier.primaryBenefits, ...tier.extraBenefits];
+  }
+  openBenefitsModal(tierAmount) {
+    const freq = this._frequency.frequency;
+    const tier = this.getTiersForFrequency(freq)?.find(({
+      amount
+    }) => amount === tierAmount);
+    if (!tier || !this.benefitsModal) return;
+    const frequencyLabel = freq.toLowerCase() === "monthly" ? "/mo" : "";
+    this.benefitsModal.openForTier(`All Membership Benefits With My $${this._amount.amount}${frequencyLabel} Gift`, this.getAllBenefits(tier));
+  }
+  render(activeAmount) {
+    if (!this.container) return;
+    const activeList = this.container.querySelector(".membership-benefits-widget__list--active");
+    const nextList = this.container.querySelector(".membership-benefits-widget__list--next");
+    const activeStart = activeList?.offsetHeight ?? 0;
+    const nextStart = nextList?.offsetHeight ?? 0;
+    this.container.innerHTML = this.getWidgetContent(activeAmount);
+    this.container.classList.remove("membership-benefits-widget--hidden");
+    const activeListNew = this.container.querySelector(".membership-benefits-widget__list--active");
+    const nextListNew = this.container.querySelector(".membership-benefits-widget__list--next");
+    const activeEnd = activeListNew?.offsetHeight ?? 0;
+    const nextEnd = nextListNew?.offsetHeight ?? 0;
+    if (activeListNew) {
+      activeListNew.style.height = activeStart + "px";
+    }
+    if (nextListNew) {
+      nextListNew.style.height = nextStart + "px";
+    }
+    requestAnimationFrame(() => {
+      if (activeListNew && activeStart !== activeEnd) {
+        activeListNew.style.transition = "height 250ms ease";
+        activeListNew.style.height = activeEnd + "px";
+      }
+      if (nextListNew && nextStart !== nextEnd) {
+        nextListNew.style.transition = "height 250ms ease";
+        nextListNew.style.height = nextEnd + "px";
+      }
+    });
+    const cleanup = el => {
+      if (!el) return;
+      el.addEventListener("transitionend", () => {
+        el.style.height = "";
+        el.style.transition = "";
+      }, {
+        once: true
+      });
+    };
+    cleanup(activeListNew);
+    cleanup(nextListNew);
+  }
+  getWidgetContent(activeAmount) {
+    const freq = this._frequency.frequency;
+    const tiers = this.getTiersForFrequency(freq);
+    if (!tiers) return "";
+    const activeTierIndex = tiers.findIndex(tier => tier.amount === activeAmount);
+    const activeTier = tiers[activeTierIndex] ?? tiers[0];
+    const upsellAmount = activeTier.upsellAmount;
+    const activeItems = activeTier.primaryBenefits.map(benefit => `<li class="membership-benefits-widget__item membership-benefits-widget__item--active"><span>${benefit}</span></li>`).join("");
+    const moreBenefitsItem = activeTier.extraBenefits.length ? `
+        <li class="membership-benefits-widget__more">
+          <button type="button" class="membership-benefits-widget__more-button" data-engrid-benefits-tier-amount="${activeTier.amount}" aria-haspopup="dialog">
+            ... and More!
+          </button>
+        </li>
+      ` : "";
+    const upsellItems = activeTier.upsellBenefits.map(benefit => `<li class="membership-benefits-widget__item membership-benefits-widget__item--next"><span>${benefit}</span></li>`).join("");
+    const frequencyLabel = freq.toLowerCase() === "monthly" ? "/mo" : "";
+    const withAmount = (text, amount) => text.replace("{amount}", `$${amount.toLocaleString("en-US")}<span class="mb__frequency-label">${frequencyLabel}</span>`);
+    const activeItemsSection = activeTier.primaryBenefits.length ? `
+      <div class="membership-benefits-widget__level">
+        <span class="membership-benefits-widget__emoji"></span>
+        ${withAmount(this.title, this._amount.amount)}
+      </div>
+      <ul class="membership-benefits-widget__list membership-benefits-widget__list--active">${activeItems}${moreBenefitsItem}</ul>
+    ` : "";
+    const upsellSection = upsellAmount !== null ? `
+      ${activeItemsSection ? '<div class="membership-benefits-widget__divider"></div>' : ""}
+      <div class="membership-benefits-widget__level">
+        A $${upsellAmount.toLocaleString("en-US")}<span class="mb__frequency-label">${frequencyLabel}</span> Gift Would Unlock...
+      </div>
+      <ul class="membership-benefits-widget__list membership-benefits-widget__list--next">${upsellItems}</ul>
+      <button type="button" class="membership-benefits-widget__button" data-engrid-next-tier-amount="${upsellAmount}">
+        ${withAmount(this.buttonText, upsellAmount)}
+      </button>
+    ` : "";
+    return `${activeItemsSection}${upsellSection}`;
+  }
+  hide() {
+    if (!this.container) return;
+    this.container.classList.add("membership-benefits-widget--hidden");
+  }
+}
+;// CONCATENATED MODULE: ./src/scripts/premium-gift-checkbox.ts
+
+function premiumGiftCheckbox() {
+  if (engrid_ENGrid.getBodyData("theme") !== "nthp2") return;
+  const block = document.querySelector(".en__component--premiumgiftblock");
+  if (!block) return;
+  const initialize = () => {
+    const radios = block.querySelectorAll(".en__pg__select input[type='radio']");
+
+    // only swap when it's exactly 1 gift + the "no gift" option (value "0"),
+    // not e.g. 2 actual premiums
+    if (radios.length !== 2 || radios[1].value !== "0") {
+      return;
+    }
+    const [giftRadio, noGiftRadio] = radios;
+
+    // EN re-renders the premium list (e.g. on amount/frequency change);
+    // skip renders we've already swapped
+    if (giftRadio.nextElementSibling?.id === "engrid-premium-gift-checkbox") {
+      return;
+    }
+
+    // The checkbox replaces the "maximize my donation" no-gift option, so hide
+    // it here rather than in CSS — it must stay visible when there are more
+    // than 2 premium options and the swap doesn't happen
+    const noGiftOption = noGiftRadio.closest(".en__pg");
+    if (noGiftOption) {
+      noGiftOption.style.display = "none";
+    }
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = "engrid-premium-gift-checkbox";
+    checkbox.checked = giftRadio.checked;
+
+    // the theme's standard checkbox styling (input + label:before) paints the
+    // visual, so the label needs an explicit association for clicks to toggle
+    const label = document.createElement("label");
+    label.htmlFor = checkbox.id;
+    const giftName = giftRadio.closest(".en__pg")?.querySelector(".en__pg__name")?.textContent?.trim();
+    if (giftName) {
+      checkbox.setAttribute("aria-label", giftName);
+    }
+    radios.forEach(radio => {
+      radio.style.display = "none";
+    });
+    giftRadio.after(checkbox, label);
+
+    // PremiumGift force-checks the row's radio when a clicked element has no
+    // "type" property (e.g. this label) — hide label clicks from its delegated
+    // document listener so unchecking the checkbox sticks
+    label.addEventListener("click", event => event.stopPropagation());
+
+    // sync the checkbox when the gift is (de)selected without it, e.g. by
+    // clicking the premium title/description
+    radios.forEach(radio => {
+      radio.addEventListener("change", () => {
+        checkbox.checked = giftRadio.checked;
+      });
+    });
+    checkbox.addEventListener("change", () => {
+      // a real click fires the click + change handlers EN/engrid bind to
+      (checkbox.checked ? giftRadio : noGiftRadio).click();
+    });
+  };
+
+  // stays connected so the swap is re-applied whenever EN re-renders the list
+  const observer = new MutationObserver(initialize);
+  observer.observe(block, {
+    childList: true,
+    subtree: true
+  });
+  initialize();
+}
 ;// CONCATENATED MODULE: ./src/index.ts
  // Uses ENGrid via NPM
 // import { Options, App, DonationFrequency } from "../../engrid/packages/scripts"; // Uses ENGrid via Visual Studio Workspace
+
+
 
 
 
@@ -29508,6 +30004,8 @@ const options = {
   },
   onLoad: () => {
     new MembershipBenefitsModal();
+    new MembershipBenefitsWidget();
+    premiumGiftCheckbox();
     customScript(App, DonationFrequency);
     window.DonationLightboxForm = DonationLightboxForm;
     if (App.getBodyData("subtheme") === "multistep") {

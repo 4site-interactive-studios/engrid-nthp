@@ -11,6 +11,8 @@ import { customScript } from "./scripts/main";
 import { MembershipBenefitsModal } from "./scripts/membership-benefits-modal";
 import DonationLightboxForm from "./scripts/donation-lightbox-form";
 import { setAchAvailability } from "./scripts/ach-available";
+import { MembershipBenefitsWidget } from "./scripts/membership-benefits-widget";
+import { premiumGiftCheckbox } from "./scripts/premium-gift-checkbox";
 
 const options: Options = {
   applePay: false,
@@ -66,6 +68,8 @@ const options: Options = {
   },
   onLoad: () => {
     new MembershipBenefitsModal();
+    new MembershipBenefitsWidget();
+    premiumGiftCheckbox();
     customScript(App, DonationFrequency);
 
     (<any>window).DonationLightboxForm = DonationLightboxForm;
